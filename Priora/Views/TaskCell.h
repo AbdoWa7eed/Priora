@@ -6,6 +6,7 @@
 //
 
 #import <UIKit/UIKit.h>
+#import "Task.h"
 
 NS_ASSUME_NONNULL_BEGIN
 
@@ -17,7 +18,7 @@ NS_ASSUME_NONNULL_BEGIN
 @property (weak, nonatomic) IBOutlet UILabel *priorityLabel;
 @property (weak, nonatomic) IBOutlet UILabel *dateLabel;
 
-- (void)configureWithTask:(NSDictionary *)task;
+- (void)configureWithTask:(Task *)task;
 
 @end
 

@@ -8,6 +8,9 @@
 
 /* Begin PBXBuildFile section */
 		BC1D5D142F85217A001B908B /* AddTaskViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = BC1D5D132F85217A001B908B /* AddTaskViewController.m */; };
+		BC1D5D182F852ECE001B908B /* Task.m in Sources */ = {isa = PBXBuildFile; fileRef = BC1D5D172F852ECE001B908B /* Task.m */; };
+		BC1D5D1D2F8530DB001B908B /* TaskStore.m in Sources */ = {isa = PBXBuildFile; fileRef = BC1D5D1C2F8530DB001B908B /* TaskStore.m */; };
+		BC1D5D232F85574A001B908B /* NotificationManager.m in Sources */ = {isa = PBXBuildFile; fileRef = BC1D5D222F85574A001B908B /* NotificationManager.m */; };
 		BC2576852F8362D100078E59 /* TaskListViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = BC2576842F8362D100078E59 /* TaskListViewController.m */; };
 		BCB449DF2F828B11001CC574 /* AppDelegate.m in Sources */ = {isa = PBXBuildFile; fileRef = BCB449DE2F828B11001CC574 /* AppDelegate.m */; };
 		BCB449E22F828B11001CC574 /* SceneDelegate.m in Sources */ = {isa = PBXBuildFile; fileRef = BCB449E12F828B11001CC574 /* SceneDelegate.m */; };
@@ -21,6 +24,13 @@
 /* Begin PBXFileReference section */
 		BC1D5D122F85217A001B908B /* AddTaskViewController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = AddTaskViewController.h; sourceTree = "<group>"; };
 		BC1D5D132F85217A001B908B /* AddTaskViewController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = AddTaskViewController.m; sourceTree = "<group>"; };
+		BC1D5D162F852ECE001B908B /* Task.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Task.h; sourceTree = "<group>"; };
+		BC1D5D172F852ECE001B908B /* Task.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = Task.m; sourceTree = "<group>"; };
+		BC1D5D1B2F8530DB001B908B /* TaskStore.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = TaskStore.h; sourceTree = "<group>"; };
+		BC1D5D1C2F8530DB001B908B /* TaskStore.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = TaskStore.m; sourceTree = "<group>"; };
+		BC1D5D1F2F8544A4001B908B /* TaskListConsumerDelegate.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = TaskListConsumerDelegate.h; sourceTree = "<group>"; };
+		BC1D5D212F85574A001B908B /* NotificationManager.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = NotificationManager.h; sourceTree = "<group>"; };
+		BC1D5D222F85574A001B908B /* NotificationManager.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = NotificationManager.m; sourceTree = "<group>"; };
 		BC2576832F8362D100078E59 /* TaskListViewController.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = TaskListViewController.h; sourceTree = "<group>"; };
 		BC2576842F8362D100078E59 /* TaskListViewController.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = TaskListViewController.m; sourceTree = "<group>"; };
 		BCB449DA2F828B11001CC574 /* Priora.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Priora.app; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -59,6 +69,41 @@
 			path = Controller;
 			sourceTree = "<group>";
 		};
+		BC1D5D152F852E95001B908B /* Model */ = {
+			isa = PBXGroup;
+			children = (
+				BC1D5D162F852ECE001B908B /* Task.h */,
+				BC1D5D172F852ECE001B908B /* Task.m */,
+			);
+			path = Model;
+			sourceTree = "<group>";
+		};
+		BC1D5D192F8530B8001B908B /* Store */ = {
+			isa = PBXGroup;
+			children = (
+				BC1D5D1B2F8530DB001B908B /* TaskStore.h */,
+				BC1D5D1C2F8530DB001B908B /* TaskStore.m */,
+			);
+			path = Store;
+			sourceTree = "<group>";
+		};
+		BC1D5D1E2F854463001B908B /* Delegate */ = {
+			isa = PBXGroup;
+			children = (
+				BC1D5D1F2F8544A4001B908B /* TaskListConsumerDelegate.h */,
+			);
+			path = Delegate;
+			sourceTree = "<group>";
+		};
+		BC1D5D202F855735001B908B /* Helper */ = {
+			isa = PBXGroup;
+			children = (
+				BC1D5D212F85574A001B908B /* NotificationManager.h */,
+				BC1D5D222F85574A001B908B /* NotificationManager.m */,
+			);
+			path = Helper;
+			sourceTree = "<group>";
+		};
 		BCB449D12F828B11001CC574 = {
 			isa = PBXGroup;
 			children = (
@@ -78,6 +123,10 @@
 		BCB449DC2F828B11001CC574 /* Priora */ = {
 			isa = PBXGroup;
 			children = (
+				BC1D5D202F855735001B908B /* Helper */,
+				BC1D5D1E2F854463001B908B /* Delegate */,
+				BC1D5D192F8530B8001B908B /* Store */,
+				BC1D5D152F852E95001B908B /* Model */,
 				BC1D5D0D2F852061001B908B /* Controller */,
 				BCE4A9F92F85017F00B4E846 /* Views */,
 				BCB449DD2F828B11001CC574 /* AppDelegate.h */,
@@ -172,11 +221,14 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				BC1D5D182F852ECE001B908B /* Task.m in Sources */,
 				BCB449DF2F828B11001CC574 /* AppDelegate.m in Sources */,
 				BC1D5D142F85217A001B908B /* AddTaskViewController.m in Sources */,
 				BC2576852F8362D100078E59 /* TaskListViewController.m in Sources */,
 				BCE4A9FC2F8501D000B4E846 /* TaskCell.m in Sources */,
 				BCB449F02F828B13001CC574 /* main.m in Sources */,
+				BC1D5D232F85574A001B908B /* NotificationManager.m in Sources */,
+				BC1D5D1D2F8530DB001B908B /* TaskStore.m in Sources */,
 				BCB449E22F828B11001CC574 /* SceneDelegate.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

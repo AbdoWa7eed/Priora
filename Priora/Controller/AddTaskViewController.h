@@ -6,10 +6,13 @@
 //
 
 #import <UIKit/UIKit.h>
-
+#import "TaskListConsumerDelegate.h"
+#import "Task.h"
 NS_ASSUME_NONNULL_BEGIN
 
 @interface AddTaskViewController : UIViewController
+@property (weak, nonatomic) id<TaskListConsumerDelegate> delegate;
+@property (weak, nonatomic) Task * currentTask;
 
 @end
 

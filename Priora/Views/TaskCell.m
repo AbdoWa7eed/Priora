@@ -17,6 +17,39 @@
     return self;
 }
 
+- (void)configureWithTask:(Task *)task {
+    self.titleLabel.text = task.title;
+    self.subtitleLabel.text = task.taskDescription;
+    self.dateLabel.text = [task dueDateString];
+        self.priorityLabel.text = [[task priorityString] uppercaseString];
+    UIColor *themeColor;
+    NSString *iconName;
+
+    switch (task.priority) {
+        case TaskPriorityHigh:
+            themeColor = [UIColor systemRedColor];
+            iconName = @"exclamationmark.circle.fill";
+            break;
+            
+        case TaskPriorityMedium:
+            themeColor = [UIColor systemOrangeColor];
+            iconName = @"minus.circle.fill";
+            break;
+            
+        case TaskPriorityLow:
+        default:
+            themeColor = [UIColor systemGreenColor];
+            iconName = @"arrow.down.circle.fill";
+            break;
+    }
+
+    self.priorityLabel.backgroundColor = themeColor;
+    self.imageView.image = [UIImage systemImageNamed:iconName];
+    self.imageView.tintColor = themeColor;
+    self.imageView.layer.borderColor = themeColor.CGColor;
+    self.imageView.backgroundColor = [themeColor colorWithAlphaComponent:0.1];
+}
+
 - (void)setupUI {
     self.backgroundColor = [UIColor clearColor];
     self.selectionStyle = UITableViewCellSelectionStyleNone;
@@ -85,31 +118,5 @@
     ]];
 }
 
-- (void)configureWithTask:(NSDictionary *)task {
-    self.titleLabel.text = task[@"title"];
-    self.subtitleLabel.text = task[@"subtitle"];
-    self.dateLabel.text = task[@"date"];
-    
-    NSString *priority = [task[@"priority"] uppercaseString];
-    self.priorityLabel.text = priority;
-
-    if ([priority isEqualToString:@"HIGH"]) {
-        self.priorityLabel.backgroundColor = [UIColor systemRedColor];
-        self.imageView.image = [UIImage systemImageNamed:@"exclamationmark.circle.fill"];
-        self.imageView.tintColor = [UIColor systemRedColor];
-        self.imageView.layer.borderColor = [UIColor systemRedColor].CGColor;
-    } else if ([priority isEqualToString:@"MEDIUM"]) {
-        self.priorityLabel.backgroundColor = [UIColor systemOrangeColor];
-        self.imageView.image = [UIImage systemImageNamed:@"minus.circle.fill"];
-        self.imageView.tintColor = [UIColor systemOrangeColor];
-        self.imageView.layer.borderColor = [UIColor systemOrangeColor].CGColor;
-    } else {
-        self.priorityLabel.backgroundColor = [UIColor systemGreenColor];
-        self.imageView.image = [UIImage systemImageNamed:@"arrow.down.circle.fill"];
-        self.imageView.tintColor = [UIColor systemGreenColor];
-        self.imageView.layer.borderColor = [UIColor systemGreenColor].CGColor;
-    }
-    self.imageView.backgroundColor = [self.imageView.tintColor colorWithAlphaComponent:0.1];
-}
 
 @end

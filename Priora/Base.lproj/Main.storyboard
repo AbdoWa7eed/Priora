@@ -50,19 +50,6 @@
                                 <color key="barTintColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                 <textInputTraits key="textInputTraits"/>
                             </searchBar>
-                            <segmentedControl opaque="NO" contentMode="scaleToFill" fixedFrame="YES" contentHorizontalAlignment="left" contentVerticalAlignment="top" segmentControlStyle="plain" selectedSegmentIndex="0" translatesAutoresizingMaskIntoConstraints="NO" id="tbk-VA-3ke">
-                                <rect key="frame" x="16" y="162" width="343" height="32"/>
-                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
-                                <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
-                                <segments>
-                                    <segment title="All"/>
-                                    <segment title="Low"/>
-                                    <segment title="Medium"/>
-                                    <segment title="High"/>
-                                    <segment title="Priority"/>
-                                </segments>
-                                <color key="selectedSegmentTintColor" systemColor="tintColor"/>
-                            </segmentedControl>
                             <tableView clipsSubviews="YES" contentMode="scaleToFill" fixedFrame="YES" alwaysBounceVertical="YES" dataMode="prototypes" style="plain" separatorStyle="default" rowHeight="-1" estimatedRowHeight="-1" sectionHeaderHeight="-1" estimatedSectionHeaderHeight="-1" sectionFooterHeight="-1" estimatedSectionFooterHeight="-1" translatesAutoresizingMaskIntoConstraints="NO" id="qa2-9c-SLq">
                                 <rect key="frame" x="0.0" y="208" width="375" height="604"/>
                                 <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
@@ -148,6 +135,19 @@
                                     <action selector="addTaskAction:" destination="y8a-zd-2rW" eventType="touchUpInside" id="qW4-Be-kaT"/>
                                 </connections>
                             </button>
+                            <segmentedControl opaque="NO" contentMode="scaleToFill" fixedFrame="YES" contentHorizontalAlignment="fill" contentVerticalAlignment="center" segmentControlStyle="plain" selectedSegmentIndex="0" translatesAutoresizingMaskIntoConstraints="NO" id="tbk-VA-3ke">
+                                <rect key="frame" x="16" y="160" width="343" height="32"/>
+                                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                <segments>
+                                    <segment title="All"/>
+                                    <segment title="To Do"/>
+                                    <segment title="In Progress"/>
+                                    <segment title="Done"/>
+                                    <segment title="Priority"/>
+                                </segments>
+                                <color key="selectedSegmentTintColor" systemColor="tintColor"/>
+                            </segmentedControl>
                         </subviews>
                         <viewLayoutGuide key="safeArea" id="o9l-tZ-foD"/>
                         <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
@@ -305,9 +305,12 @@
                         </constraints>
                     </view>
                     <connections>
+                        <outlet property="dateButton" destination="date-btn" id="Bxo-J0-S78"/>
                         <outlet property="descriptionField" destination="d-view" id="aTo-lI-poN"/>
                         <outlet property="nameField" destination="t-field" id="Hwb-dw-Z18"/>
                         <outlet property="prioritySegmentControl" destination="i-seg" id="yEM-Qn-lvg"/>
+                        <outlet property="saveButton" destination="save-btn" id="L5p-Yw-QM5"/>
+                        <outlet property="screenTitleLabel" destination="h-lbl" id="qRd-Ka-Kep"/>
                         <outlet property="statusSegmentControl" destination="s-seg" id="3LR-pw-Wjf"/>
                     </connections>
                 </viewController>
